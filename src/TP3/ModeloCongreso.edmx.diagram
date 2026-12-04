@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="1134f3a814ae4b56855add3d0d29214a" Name="Diagram1" ZoomLevel="77">
+        <EntityTypeShape EntityType="SistemaCongresosModel.Artículo" Width="1.5" PointX="3.875" PointY="2.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="SistemaCongresosModel.Autor" Width="1.5" PointX="1.75" PointY="3.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="SistemaCongresosModel.Beca" Width="1.5" PointX="2.625" PointY="6.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="SistemaCongresosModel.Congreso" Width="1.5" PointX="10" PointY="3" IsExpanded="true" />
+        <EntityTypeShape EntityType="SistemaCongresosModel.Institución" Width="1.5" PointX="5.375" PointY="4.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="SistemaCongresosModel.Patrocina" Width="1.5" PointX="8" PointY="4.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="SistemaCongresosModel.Presenta" Width="1.5" PointX="6.625" PointY="2.5" IsExpanded="true" />
+        <AssociationConnector Association="SistemaCongresosModel.FK__Presenta__idArt__20C1E124" ManuallyRouted="false" />
+        <AssociationConnector Association="SistemaCongresosModel.FK__Beca__idAut__25869641" ManuallyRouted="false" />
+        <AssociationConnector Association="SistemaCongresosModel.FK__Beca__idInst__24927208" ManuallyRouted="false" />
+        <AssociationConnector Association="SistemaCongresosModel.FK__Patrocina__idCon__1DE57479" ManuallyRouted="false" />
+        <AssociationConnector Association="SistemaCongresosModel.FK__Presenta__idCon__21B6055D" ManuallyRouted="false" />
+        <AssociationConnector Association="SistemaCongresosModel.FK__Patrocina__idIns__1CF15040" ManuallyRouted="false" />
+        <AssociationConnector Association="SistemaCongresosModel.Escribe" ManuallyRouted="false" />
+        <AssociationConnector Association="SistemaCongresosModel.Responsable" ManuallyRouted="false" />
+        <AssociationConnector Association="SistemaCongresosModel.Trabaja" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

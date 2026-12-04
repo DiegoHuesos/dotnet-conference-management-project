@@ -1,0 +1,641 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="SistemaCongresosModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Artículo">
+          <Key>
+            <PropertyRef Name="idArt" />
+          </Key>
+          <Property Name="idArt" Type="smallint" Nullable="false" />
+          <Property Name="nombre" Type="char" MaxLength="40" />
+          <Property Name="área" Type="char" MaxLength="30" />
+        </EntityType>
+        <EntityType Name="Autor">
+          <Key>
+            <PropertyRef Name="idAut" />
+          </Key>
+          <Property Name="idAut" Type="smallint" Nullable="false" />
+          <Property Name="nombre" Type="char" MaxLength="30" />
+          <Property Name="email" Type="char" MaxLength="30" />
+          <Property Name="numArt" Type="smallint" />
+        </EntityType>
+        <EntityType Name="Beca">
+          <Key>
+            <PropertyRef Name="idBeca" />
+          </Key>
+          <Property Name="idBeca" Type="smallint" Nullable="false" />
+          <Property Name="idInst" Type="smallint" />
+          <Property Name="idAut" Type="smallint" />
+          <Property Name="fechaIni" Type="date" />
+          <Property Name="fechaFin" Type="date" />
+        </EntityType>
+        <EntityType Name="Congreso">
+          <Key>
+            <PropertyRef Name="idCon" />
+          </Key>
+          <Property Name="idCon" Type="smallint" Nullable="false" />
+          <Property Name="nomCon" Type="char" MaxLength="30" />
+          <Property Name="fechaIni" Type="date" />
+          <Property Name="fechaFin" Type="date" />
+        </EntityType>
+        <EntityType Name="Escribe">
+          <Key>
+            <PropertyRef Name="idAut" />
+            <PropertyRef Name="idArt" />
+          </Key>
+          <Property Name="idAut" Type="smallint" Nullable="false" />
+          <Property Name="idArt" Type="smallint" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Institución">
+          <Key>
+            <PropertyRef Name="idInst" />
+          </Key>
+          <Property Name="idInst" Type="smallint" Nullable="false" />
+          <Property Name="nombre" Type="char" MaxLength="30" />
+          <Property Name="domicilio" Type="char" MaxLength="50" />
+          <Property Name="país" Type="char" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="Patrocina">
+          <Key>
+            <PropertyRef Name="idInst" />
+            <PropertyRef Name="idCon" />
+          </Key>
+          <Property Name="idInst" Type="smallint" Nullable="false" />
+          <Property Name="idCon" Type="smallint" Nullable="false" />
+          <Property Name="monto" Type="float" />
+        </EntityType>
+        <EntityType Name="Presenta">
+          <Key>
+            <PropertyRef Name="idArt" />
+            <PropertyRef Name="idCon" />
+          </Key>
+          <Property Name="idArt" Type="smallint" Nullable="false" />
+          <Property Name="idCon" Type="smallint" Nullable="false" />
+          <Property Name="nombreExpositor" Type="char" MaxLength="40" />
+          <Property Name="fecha" Type="date" />
+          <Property Name="horario" Type="char" MaxLength="30" />
+        </EntityType>
+        <EntityType Name="Responsable">
+          <Key>
+            <PropertyRef Name="idCon" />
+            <PropertyRef Name="idInst" />
+          </Key>
+          <Property Name="idCon" Type="smallint" Nullable="false" />
+          <Property Name="idInst" Type="smallint" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Trabaja">
+          <Key>
+            <PropertyRef Name="idAut" />
+            <PropertyRef Name="idInst" />
+          </Key>
+          <Property Name="idAut" Type="smallint" Nullable="false" />
+          <Property Name="idInst" Type="smallint" Nullable="false" />
+        </EntityType>
+        <Association Name="FK__Beca__idAut__25869641">
+          <End Role="Autor" Type="Self.Autor" Multiplicity="0..1" />
+          <End Role="Beca" Type="Self.Beca" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Autor">
+              <PropertyRef Name="idAut" />
+            </Principal>
+            <Dependent Role="Beca">
+              <PropertyRef Name="idAut" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Beca__idInst__24927208">
+          <End Role="Institución" Type="Self.Institución" Multiplicity="0..1" />
+          <End Role="Beca" Type="Self.Beca" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Institución">
+              <PropertyRef Name="idInst" />
+            </Principal>
+            <Dependent Role="Beca">
+              <PropertyRef Name="idInst" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Escribe__idArt__3B75D760">
+          <End Role="Artículo" Type="Self.Artículo" Multiplicity="1" />
+          <End Role="Escribe" Type="Self.Escribe" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Artículo">
+              <PropertyRef Name="idArt" />
+            </Principal>
+            <Dependent Role="Escribe">
+              <PropertyRef Name="idArt" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Escribe__idAut__3A81B327">
+          <End Role="Autor" Type="Self.Autor" Multiplicity="1" />
+          <End Role="Escribe" Type="Self.Escribe" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Autor">
+              <PropertyRef Name="idAut" />
+            </Principal>
+            <Dependent Role="Escribe">
+              <PropertyRef Name="idAut" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Patrocina__idCon__1DE57479">
+          <End Role="Congreso" Type="Self.Congreso" Multiplicity="1" />
+          <End Role="Patrocina" Type="Self.Patrocina" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Congreso">
+              <PropertyRef Name="idCon" />
+            </Principal>
+            <Dependent Role="Patrocina">
+              <PropertyRef Name="idCon" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Patrocina__idIns__1CF15040">
+          <End Role="Institución" Type="Self.Institución" Multiplicity="1" />
+          <End Role="Patrocina" Type="Self.Patrocina" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Institución">
+              <PropertyRef Name="idInst" />
+            </Principal>
+            <Dependent Role="Patrocina">
+              <PropertyRef Name="idInst" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Presenta__idArt__20C1E124">
+          <End Role="Artículo" Type="Self.Artículo" Multiplicity="1" />
+          <End Role="Presenta" Type="Self.Presenta" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Artículo">
+              <PropertyRef Name="idArt" />
+            </Principal>
+            <Dependent Role="Presenta">
+              <PropertyRef Name="idArt" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Presenta__idCon__21B6055D">
+          <End Role="Congreso" Type="Self.Congreso" Multiplicity="1" />
+          <End Role="Presenta" Type="Self.Presenta" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Congreso">
+              <PropertyRef Name="idCon" />
+            </Principal>
+            <Dependent Role="Presenta">
+              <PropertyRef Name="idCon" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Responsab__idCon__1920BF5C">
+          <End Role="Congreso" Type="Self.Congreso" Multiplicity="1" />
+          <End Role="Responsable" Type="Self.Responsable" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Congreso">
+              <PropertyRef Name="idCon" />
+            </Principal>
+            <Dependent Role="Responsable">
+              <PropertyRef Name="idCon" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Responsab__idIns__1A14E395">
+          <End Role="Institución" Type="Self.Institución" Multiplicity="1" />
+          <End Role="Responsable" Type="Self.Responsable" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Institución">
+              <PropertyRef Name="idInst" />
+            </Principal>
+            <Dependent Role="Responsable">
+              <PropertyRef Name="idInst" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Trabaja__idAut__36B12243">
+          <End Role="Autor" Type="Self.Autor" Multiplicity="1" />
+          <End Role="Trabaja" Type="Self.Trabaja" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Autor">
+              <PropertyRef Name="idAut" />
+            </Principal>
+            <Dependent Role="Trabaja">
+              <PropertyRef Name="idAut" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Trabaja__idInst__37A5467C">
+          <End Role="Institución" Type="Self.Institución" Multiplicity="1" />
+          <End Role="Trabaja" Type="Self.Trabaja" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Institución">
+              <PropertyRef Name="idInst" />
+            </Principal>
+            <Dependent Role="Trabaja">
+              <PropertyRef Name="idInst" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="SistemaCongresosModelStoreContainer">
+          <EntitySet Name="Artículo" EntityType="Self.Artículo" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Autor" EntityType="Self.Autor" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Beca" EntityType="Self.Beca" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Congreso" EntityType="Self.Congreso" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Escribe" EntityType="Self.Escribe" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Institución" EntityType="Self.Institución" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Patrocina" EntityType="Self.Patrocina" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Presenta" EntityType="Self.Presenta" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Responsable" EntityType="Self.Responsable" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Trabaja" EntityType="Self.Trabaja" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__Beca__idAut__25869641" Association="Self.FK__Beca__idAut__25869641">
+            <End Role="Autor" EntitySet="Autor" />
+            <End Role="Beca" EntitySet="Beca" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Beca__idInst__24927208" Association="Self.FK__Beca__idInst__24927208">
+            <End Role="Institución" EntitySet="Institución" />
+            <End Role="Beca" EntitySet="Beca" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Escribe__idArt__3B75D760" Association="Self.FK__Escribe__idArt__3B75D760">
+            <End Role="Artículo" EntitySet="Artículo" />
+            <End Role="Escribe" EntitySet="Escribe" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Escribe__idAut__3A81B327" Association="Self.FK__Escribe__idAut__3A81B327">
+            <End Role="Autor" EntitySet="Autor" />
+            <End Role="Escribe" EntitySet="Escribe" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Patrocina__idCon__1DE57479" Association="Self.FK__Patrocina__idCon__1DE57479">
+            <End Role="Congreso" EntitySet="Congreso" />
+            <End Role="Patrocina" EntitySet="Patrocina" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Patrocina__idIns__1CF15040" Association="Self.FK__Patrocina__idIns__1CF15040">
+            <End Role="Institución" EntitySet="Institución" />
+            <End Role="Patrocina" EntitySet="Patrocina" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Presenta__idArt__20C1E124" Association="Self.FK__Presenta__idArt__20C1E124">
+            <End Role="Artículo" EntitySet="Artículo" />
+            <End Role="Presenta" EntitySet="Presenta" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Presenta__idCon__21B6055D" Association="Self.FK__Presenta__idCon__21B6055D">
+            <End Role="Congreso" EntitySet="Congreso" />
+            <End Role="Presenta" EntitySet="Presenta" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Responsab__idCon__1920BF5C" Association="Self.FK__Responsab__idCon__1920BF5C">
+            <End Role="Congreso" EntitySet="Congreso" />
+            <End Role="Responsable" EntitySet="Responsable" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Responsab__idIns__1A14E395" Association="Self.FK__Responsab__idIns__1A14E395">
+            <End Role="Institución" EntitySet="Institución" />
+            <End Role="Responsable" EntitySet="Responsable" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Trabaja__idAut__36B12243" Association="Self.FK__Trabaja__idAut__36B12243">
+            <End Role="Autor" EntitySet="Autor" />
+            <End Role="Trabaja" EntitySet="Trabaja" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Trabaja__idInst__37A5467C" Association="Self.FK__Trabaja__idInst__37A5467C">
+            <End Role="Institución" EntitySet="Institución" />
+            <End Role="Trabaja" EntitySet="Trabaja" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="SistemaCongresosModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Artículo">
+          <Key>
+            <PropertyRef Name="idArt" />
+          </Key>
+          <Property Name="idArt" Type="Int16" Nullable="false" />
+          <Property Name="nombre" Type="String" MaxLength="40" FixedLength="true" Unicode="false" />
+          <Property Name="área" Type="String" MaxLength="30" FixedLength="true" Unicode="false" />
+          <NavigationProperty Name="Presenta" Relationship="Self.FK__Presenta__idArt__20C1E124" FromRole="Artículo" ToRole="Presenta" />
+          <NavigationProperty Name="Autor" Relationship="Self.Escribe" FromRole="Artículo" ToRole="Autor" />
+        </EntityType>
+        <EntityType Name="Autor">
+          <Key>
+            <PropertyRef Name="idAut" />
+          </Key>
+          <Property Name="idAut" Type="Int16" Nullable="false" />
+          <Property Name="nombre" Type="String" MaxLength="30" FixedLength="true" Unicode="false" />
+          <Property Name="email" Type="String" MaxLength="30" FixedLength="true" Unicode="false" />
+          <Property Name="numArt" Type="Int16" />
+          <NavigationProperty Name="Beca" Relationship="Self.FK__Beca__idAut__25869641" FromRole="Autor" ToRole="Beca" />
+          <NavigationProperty Name="Artículo" Relationship="Self.Escribe" FromRole="Autor" ToRole="Artículo" />
+          <NavigationProperty Name="Institución" Relationship="Self.Trabaja" FromRole="Autor" ToRole="Institución" />
+        </EntityType>
+        <EntityType Name="Beca">
+          <Key>
+            <PropertyRef Name="idBeca" />
+          </Key>
+          <Property Name="idBeca" Type="Int16" Nullable="false" />
+          <Property Name="idInst" Type="Int16" />
+          <Property Name="idAut" Type="Int16" />
+          <Property Name="fechaIni" Type="DateTime" Precision="0" />
+          <Property Name="fechaFin" Type="DateTime" Precision="0" />
+          <NavigationProperty Name="Autor" Relationship="Self.FK__Beca__idAut__25869641" FromRole="Beca" ToRole="Autor" />
+          <NavigationProperty Name="Institución" Relationship="Self.FK__Beca__idInst__24927208" FromRole="Beca" ToRole="Institución" />
+        </EntityType>
+        <EntityType Name="Congreso">
+          <Key>
+            <PropertyRef Name="idCon" />
+          </Key>
+          <Property Name="idCon" Type="Int16" Nullable="false" />
+          <Property Name="nomCon" Type="String" MaxLength="30" FixedLength="true" Unicode="false" />
+          <Property Name="fechaIni" Type="DateTime" Precision="0" />
+          <Property Name="fechaFin" Type="DateTime" Precision="0" />
+          <NavigationProperty Name="Patrocina" Relationship="Self.FK__Patrocina__idCon__1DE57479" FromRole="Congreso" ToRole="Patrocina" />
+          <NavigationProperty Name="Presenta" Relationship="Self.FK__Presenta__idCon__21B6055D" FromRole="Congreso" ToRole="Presenta" />
+          <NavigationProperty Name="Institución" Relationship="Self.Responsable" FromRole="Congreso" ToRole="Institución" />
+        </EntityType>
+        <EntityType Name="Institución">
+          <Key>
+            <PropertyRef Name="idInst" />
+          </Key>
+          <Property Name="idInst" Type="Int16" Nullable="false" />
+          <Property Name="nombre" Type="String" MaxLength="30" FixedLength="true" Unicode="false" />
+          <Property Name="domicilio" Type="String" MaxLength="50" FixedLength="true" Unicode="false" />
+          <Property Name="país" Type="String" MaxLength="20" FixedLength="true" Unicode="false" />
+          <NavigationProperty Name="Beca" Relationship="Self.FK__Beca__idInst__24927208" FromRole="Institución" ToRole="Beca" />
+          <NavigationProperty Name="Patrocina" Relationship="Self.FK__Patrocina__idIns__1CF15040" FromRole="Institución" ToRole="Patrocina" />
+          <NavigationProperty Name="Congreso" Relationship="Self.Responsable" FromRole="Institución" ToRole="Congreso" />
+          <NavigationProperty Name="Autor" Relationship="Self.Trabaja" FromRole="Institución" ToRole="Autor" />
+        </EntityType>
+        <EntityType Name="Patrocina">
+          <Key>
+            <PropertyRef Name="idInst" />
+            <PropertyRef Name="idCon" />
+          </Key>
+          <Property Name="idInst" Type="Int16" Nullable="false" />
+          <Property Name="idCon" Type="Int16" Nullable="false" />
+          <Property Name="monto" Type="Double" />
+          <NavigationProperty Name="Congreso" Relationship="Self.FK__Patrocina__idCon__1DE57479" FromRole="Patrocina" ToRole="Congreso" />
+          <NavigationProperty Name="Institución" Relationship="Self.FK__Patrocina__idIns__1CF15040" FromRole="Patrocina" ToRole="Institución" />
+        </EntityType>
+        <EntityType Name="Presenta">
+          <Key>
+            <PropertyRef Name="idArt" />
+            <PropertyRef Name="idCon" />
+          </Key>
+          <Property Name="idArt" Type="Int16" Nullable="false" />
+          <Property Name="idCon" Type="Int16" Nullable="false" />
+          <Property Name="nombreExpositor" Type="String" MaxLength="40" FixedLength="true" Unicode="false" />
+          <Property Name="fecha" Type="DateTime" Precision="0" />
+          <Property Name="horario" Type="String" MaxLength="30" FixedLength="true" Unicode="false" />
+          <NavigationProperty Name="Artículo" Relationship="Self.FK__Presenta__idArt__20C1E124" FromRole="Presenta" ToRole="Artículo" />
+          <NavigationProperty Name="Congreso" Relationship="Self.FK__Presenta__idCon__21B6055D" FromRole="Presenta" ToRole="Congreso" />
+        </EntityType>
+        <Association Name="FK__Presenta__idArt__20C1E124">
+          <End Role="Artículo" Type="Self.Artículo" Multiplicity="1" />
+          <End Role="Presenta" Type="Self.Presenta" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Artículo">
+              <PropertyRef Name="idArt" />
+            </Principal>
+            <Dependent Role="Presenta">
+              <PropertyRef Name="idArt" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Beca__idAut__25869641">
+          <End Role="Autor" Type="Self.Autor" Multiplicity="0..1" />
+          <End Role="Beca" Type="Self.Beca" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Autor">
+              <PropertyRef Name="idAut" />
+            </Principal>
+            <Dependent Role="Beca">
+              <PropertyRef Name="idAut" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Beca__idInst__24927208">
+          <End Role="Institución" Type="Self.Institución" Multiplicity="0..1" />
+          <End Role="Beca" Type="Self.Beca" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Institución">
+              <PropertyRef Name="idInst" />
+            </Principal>
+            <Dependent Role="Beca">
+              <PropertyRef Name="idInst" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Patrocina__idCon__1DE57479">
+          <End Role="Congreso" Type="Self.Congreso" Multiplicity="1" />
+          <End Role="Patrocina" Type="Self.Patrocina" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Congreso">
+              <PropertyRef Name="idCon" />
+            </Principal>
+            <Dependent Role="Patrocina">
+              <PropertyRef Name="idCon" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Presenta__idCon__21B6055D">
+          <End Role="Congreso" Type="Self.Congreso" Multiplicity="1" />
+          <End Role="Presenta" Type="Self.Presenta" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Congreso">
+              <PropertyRef Name="idCon" />
+            </Principal>
+            <Dependent Role="Presenta">
+              <PropertyRef Name="idCon" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Patrocina__idIns__1CF15040">
+          <End Role="Institución" Type="Self.Institución" Multiplicity="1" />
+          <End Role="Patrocina" Type="Self.Patrocina" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Institución">
+              <PropertyRef Name="idInst" />
+            </Principal>
+            <Dependent Role="Patrocina">
+              <PropertyRef Name="idInst" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="Escribe">
+          <End Role="Artículo" Type="Self.Artículo" Multiplicity="*" />
+          <End Role="Autor" Type="Self.Autor" Multiplicity="*" />
+        </Association>
+        <Association Name="Responsable">
+          <End Role="Congreso" Type="Self.Congreso" Multiplicity="*" />
+          <End Role="Institución" Type="Self.Institución" Multiplicity="*" />
+        </Association>
+        <Association Name="Trabaja">
+          <End Role="Autor" Type="Self.Autor" Multiplicity="*" />
+          <End Role="Institución" Type="Self.Institución" Multiplicity="*" />
+        </Association>
+        <EntityContainer Name="SistemaCongresosEntities1" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Artículo" EntityType="Self.Artículo" />
+          <EntitySet Name="Autor" EntityType="Self.Autor" />
+          <EntitySet Name="Beca" EntityType="Self.Beca" />
+          <EntitySet Name="Congreso" EntityType="Self.Congreso" />
+          <EntitySet Name="Institución" EntityType="Self.Institución" />
+          <EntitySet Name="Patrocina" EntityType="Self.Patrocina" />
+          <EntitySet Name="Presenta" EntityType="Self.Presenta" />
+          <AssociationSet Name="FK__Presenta__idArt__20C1E124" Association="Self.FK__Presenta__idArt__20C1E124">
+            <End Role="Artículo" EntitySet="Artículo" />
+            <End Role="Presenta" EntitySet="Presenta" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Beca__idAut__25869641" Association="Self.FK__Beca__idAut__25869641">
+            <End Role="Autor" EntitySet="Autor" />
+            <End Role="Beca" EntitySet="Beca" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Beca__idInst__24927208" Association="Self.FK__Beca__idInst__24927208">
+            <End Role="Institución" EntitySet="Institución" />
+            <End Role="Beca" EntitySet="Beca" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Patrocina__idCon__1DE57479" Association="Self.FK__Patrocina__idCon__1DE57479">
+            <End Role="Congreso" EntitySet="Congreso" />
+            <End Role="Patrocina" EntitySet="Patrocina" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Presenta__idCon__21B6055D" Association="Self.FK__Presenta__idCon__21B6055D">
+            <End Role="Congreso" EntitySet="Congreso" />
+            <End Role="Presenta" EntitySet="Presenta" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Patrocina__idIns__1CF15040" Association="Self.FK__Patrocina__idIns__1CF15040">
+            <End Role="Institución" EntitySet="Institución" />
+            <End Role="Patrocina" EntitySet="Patrocina" />
+          </AssociationSet>
+          <AssociationSet Name="Escribe" Association="Self.Escribe">
+            <End Role="Artículo" EntitySet="Artículo" />
+            <End Role="Autor" EntitySet="Autor" />
+          </AssociationSet>
+          <AssociationSet Name="Responsable" Association="Self.Responsable">
+            <End Role="Congreso" EntitySet="Congreso" />
+            <End Role="Institución" EntitySet="Institución" />
+          </AssociationSet>
+          <AssociationSet Name="Trabaja" Association="Self.Trabaja">
+            <End Role="Autor" EntitySet="Autor" />
+            <End Role="Institución" EntitySet="Institución" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="SistemaCongresosModelStoreContainer" CdmEntityContainer="SistemaCongresosEntities1">
+          <EntitySetMapping Name="Artículo">
+            <EntityTypeMapping TypeName="SistemaCongresosModel.Artículo">
+              <MappingFragment StoreEntitySet="Artículo">
+                <ScalarProperty Name="idArt" ColumnName="idArt" />
+                <ScalarProperty Name="nombre" ColumnName="nombre" />
+                <ScalarProperty Name="área" ColumnName="área" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Autor">
+            <EntityTypeMapping TypeName="SistemaCongresosModel.Autor">
+              <MappingFragment StoreEntitySet="Autor">
+                <ScalarProperty Name="idAut" ColumnName="idAut" />
+                <ScalarProperty Name="nombre" ColumnName="nombre" />
+                <ScalarProperty Name="email" ColumnName="email" />
+                <ScalarProperty Name="numArt" ColumnName="numArt" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Beca">
+            <EntityTypeMapping TypeName="SistemaCongresosModel.Beca">
+              <MappingFragment StoreEntitySet="Beca">
+                <ScalarProperty Name="idBeca" ColumnName="idBeca" />
+                <ScalarProperty Name="idInst" ColumnName="idInst" />
+                <ScalarProperty Name="idAut" ColumnName="idAut" />
+                <ScalarProperty Name="fechaIni" ColumnName="fechaIni" />
+                <ScalarProperty Name="fechaFin" ColumnName="fechaFin" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Congreso">
+            <EntityTypeMapping TypeName="SistemaCongresosModel.Congreso">
+              <MappingFragment StoreEntitySet="Congreso">
+                <ScalarProperty Name="idCon" ColumnName="idCon" />
+                <ScalarProperty Name="nomCon" ColumnName="nomCon" />
+                <ScalarProperty Name="fechaIni" ColumnName="fechaIni" />
+                <ScalarProperty Name="fechaFin" ColumnName="fechaFin" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Institución">
+            <EntityTypeMapping TypeName="SistemaCongresosModel.Institución">
+              <MappingFragment StoreEntitySet="Institución">
+                <ScalarProperty Name="idInst" ColumnName="idInst" />
+                <ScalarProperty Name="nombre" ColumnName="nombre" />
+                <ScalarProperty Name="domicilio" ColumnName="domicilio" />
+                <ScalarProperty Name="país" ColumnName="país" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Patrocina">
+            <EntityTypeMapping TypeName="SistemaCongresosModel.Patrocina">
+              <MappingFragment StoreEntitySet="Patrocina">
+                <ScalarProperty Name="idInst" ColumnName="idInst" />
+                <ScalarProperty Name="idCon" ColumnName="idCon" />
+                <ScalarProperty Name="monto" ColumnName="monto" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Presenta">
+            <EntityTypeMapping TypeName="SistemaCongresosModel.Presenta">
+              <MappingFragment StoreEntitySet="Presenta">
+                <ScalarProperty Name="idArt" ColumnName="idArt" />
+                <ScalarProperty Name="idCon" ColumnName="idCon" />
+                <ScalarProperty Name="nombreExpositor" ColumnName="nombreExpositor" />
+                <ScalarProperty Name="fecha" ColumnName="fecha" />
+                <ScalarProperty Name="horario" ColumnName="horario" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <AssociationSetMapping Name="Escribe" TypeName="SistemaCongresosModel.Escribe" StoreEntitySet="Escribe">
+            <EndProperty Name="Artículo">
+              <ScalarProperty Name="idArt" ColumnName="idArt" />
+            </EndProperty>
+            <EndProperty Name="Autor">
+              <ScalarProperty Name="idAut" ColumnName="idAut" />
+            </EndProperty>
+          </AssociationSetMapping>
+          <AssociationSetMapping Name="Responsable" TypeName="SistemaCongresosModel.Responsable" StoreEntitySet="Responsable">
+            <EndProperty Name="Congreso">
+              <ScalarProperty Name="idCon" ColumnName="idCon" />
+            </EndProperty>
+            <EndProperty Name="Institución">
+              <ScalarProperty Name="idInst" ColumnName="idInst" />
+            </EndProperty>
+          </AssociationSetMapping>
+          <AssociationSetMapping Name="Trabaja" TypeName="SistemaCongresosModel.Trabaja" StoreEntitySet="Trabaja">
+            <EndProperty Name="Autor">
+              <ScalarProperty Name="idAut" ColumnName="idAut" />
+            </EndProperty>
+            <EndProperty Name="Institución">
+              <ScalarProperty Name="idInst" ColumnName="idInst" />
+            </EndProperty>
+          </AssociationSetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
