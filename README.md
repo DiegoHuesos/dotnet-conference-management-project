@@ -22,4 +22,4 @@ The build was verified with Visual Studio Community 2026 and Entity Framework re
 
 ## Connect a local database
 
-The [application configuration](src/TP3/App.config) uses Windows Authentication and points to `SistemaCongresos` on `localhost`. Update the SQL Server address in the connection strings if you use a named instance. The repository includes the Entity Framework model and typed dataset definitions. Running the database-backed screens requires a matching database, which must be supplied separately.
+The [application configuration](src/TP3/App.config) uses Windows Authentication and points to `SistemaCongresos` on `localhost`. Update the SQL Server address in the connection strings if you use a named instance. In SQL Server Management Studio, connect to your local instance with Windows Authentication and run [initialize-sistema-congresos.sql](database/initialize-sistema-congresos.sql) with F5. The script creates the ten tables and their relationships from the Entity Framework model and loads fictional sample records. Run it against a new or empty database.
