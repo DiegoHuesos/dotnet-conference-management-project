@@ -1,4 +1,4 @@
--- Reconstruct the SQL Server schema from src/TP3/ModeloCongreso.edmx.
+-- Reconstruct the SQL Server schema from src/ConferenceManagement/ModeloCongreso.edmx.
 -- Run the entire script in SSMS. Sample records are fictional.
 USE [master];
 GO
