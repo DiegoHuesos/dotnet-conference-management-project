@@ -2,6 +2,16 @@
 
 A 2020 database coursework project for managing conference submissions. The Windows desktop interface includes screens for looking up authors and articles, registering submissions, and reviewing results.
 
+## Application workflow
+
+**Search results.** Searching by author and date returns the article, its coauthors, their institution, and the conference.
+
+![Search results for Database Design at Demo Data Conference](docs/screenshots/search-results.png)
+
+| Register a presentation | Confirmation |
+| --- | --- |
+| <img src="docs/screenshots/registration-form.png" alt="Registration form for Query Optimization at Demo Data Conference" width="560"> | <img src="docs/screenshots/registration-confirmation.png" alt="Dialog confirming the presentation was saved" width="240"> |
+
 ## Architecture
 
 | Component | Role |
